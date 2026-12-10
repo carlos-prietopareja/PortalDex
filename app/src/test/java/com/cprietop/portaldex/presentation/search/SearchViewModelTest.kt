@@ -22,6 +22,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
+import java.io.IOException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchViewModelTest {
@@ -50,6 +51,18 @@ class SearchViewModelTest {
         assertEquals(listOf(character()), viewModel.uiState.value.characters)
         assertFalse(viewModel.uiState.value.isLoading)
         assertTrue(viewModel.uiState.value.hasSearched)
+    }
+
+    @Test
+    fun `failed search sets the error state and stops loading`() = runTest(dispatcher) {
+        coEvery { repository.searchCharactersByName("rick") } throws IOException("Offline")
+
+        viewModel.onQueryChanged("rick")
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.hasError)
+        assertFalse(viewModel.uiState.value.isLoading)
+        assertTrue(viewModel.uiState.value.characters.isEmpty())
     }
 
     @Test

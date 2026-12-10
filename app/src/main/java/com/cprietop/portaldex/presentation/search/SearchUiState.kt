@@ -7,7 +7,5 @@ data class SearchUiState(
     val isLoading: Boolean = false,
     val characters: List<Character> = emptyList(),
     val hasSearched: Boolean = false,
-    val error: SearchError? = null,
+    val hasError: Boolean = false,
 )
-
-enum class SearchError { NETWORK, UNKNOWN }

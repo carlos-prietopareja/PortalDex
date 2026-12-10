@@ -5,9 +5,9 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
-import com.cprietop.portaldex.domain.repository.CharacterRepositoryException
 import com.cprietop.portaldex.domain.usecase.SearchCharactersUseCase
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -54,14 +54,12 @@ class SearchViewModel(
                         hasSearched = true,
                     )
                 }
-            } catch (exception: CharacterRepositoryException) {
+            } catch (exception: CancellationException) {
+                throw exception
+            } catch (exception: Exception) {
                 ensureActive()
                 if (currentRequest == requestId) {
-                    val error = when (exception.reason) {
-                        CharacterRepositoryException.Reason.NETWORK -> SearchError.NETWORK
-                        else -> SearchError.UNKNOWN
-                    }
-                    _uiState.value = SearchUiState(query = query, hasSearched = true, error = error)
+                    _uiState.value = SearchUiState(query = query, hasSearched = true, hasError = true)
                 }
             }
         }
