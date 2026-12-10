@@ -46,11 +46,27 @@ class SearchViewModelTest {
         coEvery { repository.searchCharactersByName("rick") } returns listOf(character())
 
         viewModel.onQueryChanged("rick")
+        assertTrue(viewModel.uiState.value.isLoading)
+        assertEquals("rick", viewModel.uiState.value.query)
         advanceUntilIdle()
 
         assertEquals(listOf(character()), viewModel.uiState.value.characters)
         assertFalse(viewModel.uiState.value.isLoading)
         assertTrue(viewModel.uiState.value.hasSearched)
+        assertFalse(viewModel.uiState.value.hasError)
+    }
+
+    @Test
+    fun `search without matches returns an empty result without error`() = runTest(dispatcher) {
+        coEvery { repository.searchCharactersByName("no-match") } returns emptyList()
+
+        viewModel.onQueryChanged("no-match")
+        advanceUntilIdle()
+
+        assertTrue(viewModel.uiState.value.characters.isEmpty())
+        assertTrue(viewModel.uiState.value.hasSearched)
+        assertFalse(viewModel.uiState.value.isLoading)
+        assertFalse(viewModel.uiState.value.hasError)
     }
 
     @Test

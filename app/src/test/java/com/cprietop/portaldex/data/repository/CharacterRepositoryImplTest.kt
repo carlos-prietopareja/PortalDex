@@ -20,12 +20,12 @@ class CharacterRepositoryImplTest {
     private val cache = CharacterSearchCache(MonotonicClock { nowMillis })
 
     @Test
-    fun `repeated search uses cache instead of calling the api again`() = runTest {
+    fun `same query with different case and spaces uses cache`() = runTest {
         val repository = CharacterRepositoryImpl(api, cache, StandardTestDispatcher(testScheduler))
         coEvery { api.searchCharactersByName("rick") } returns CharacterSearchResponseDto(listOf(characterDto()))
 
         repository.searchCharactersByName("rick")
-        val result = repository.searchCharactersByName("rick")
+        val result = repository.searchCharactersByName(" RICK ")
 
         assertEquals(listOf(character()), result)
         coVerify(exactly = 1) { api.searchCharactersByName("rick") }
