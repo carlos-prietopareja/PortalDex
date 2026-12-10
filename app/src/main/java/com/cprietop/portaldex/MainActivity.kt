@@ -12,7 +12,10 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         val container = (application as PortalDexApplication).container
         setContent {
-            PortalDexApp(searchCharacters = container.searchCharacters)
+            PortalDexApp(
+                searchCharacters = container.searchCharacters,
+                getCharacterDetails = container.getCharacterDetails,
+            )
         }
     }
 }

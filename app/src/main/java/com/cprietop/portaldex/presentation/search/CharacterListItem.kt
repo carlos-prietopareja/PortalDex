@@ -24,7 +24,11 @@ import com.cprietop.portaldex.presentation.theme.Dimens
 import com.cprietop.portaldex.presentation.theme.PortalDexTheme
 
 @Composable
-fun CharacterListItem(character: Character, modifier: Modifier = Modifier) {
+fun CharacterListItem(
+    character: Character,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val species = stringResource(
         when (character.species) {
             "Human" -> R.string.character_species_human
@@ -33,7 +37,7 @@ fun CharacterListItem(character: Character, modifier: Modifier = Modifier) {
         },
     )
 
-    Card(modifier = modifier.fillMaxWidth()) {
+    Card(onClick = onClick, modifier = modifier.fillMaxWidth()) {
         Row(
             modifier = Modifier.padding(Dimens.screenPadding),
             horizontalArrangement = Arrangement.spacedBy(Dimens.itemSpacing),
@@ -79,6 +83,7 @@ private fun CharacterListItemPreview() {
                 location = "Citadel of Ricks",
                 imageUrl = "",
             ),
+            onClick = {},
         )
     }
 }
