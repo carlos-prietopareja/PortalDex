@@ -1,4 +1,4 @@
-package com.cprietop.portaldex.ui.theme
+package com.cprietop.portaldex.presentation.theme
 
 import androidx.compose.ui.graphics.Color
 

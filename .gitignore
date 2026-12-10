@@ -32,4 +32,9 @@ keystore.properties
 /.codex/
 /AGENTS.md
 /docs/AGENTES.md
+/docs/GIT.md
 /artifacts/
+
+# Private assessment and interview notes
+/TECHNICAL_REQUIREMENTS.md
+/TECHNICAL_NOTES.md
