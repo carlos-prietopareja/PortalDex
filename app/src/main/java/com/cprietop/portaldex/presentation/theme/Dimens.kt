@@ -7,4 +7,5 @@ object Dimens {
     val itemSpacing = 12.dp
     val sectionSpacing = 24.dp
     val characterImageSize = 72.dp
+    val detailImageSize = 160.dp
 }

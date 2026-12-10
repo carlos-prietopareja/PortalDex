@@ -26,6 +26,7 @@ fun SearchScreen(
     state: SearchUiState,
     onQueryChanged: (String) -> Unit,
     onRetry: () -> Unit,
+    onCharacterClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -65,7 +66,10 @@ fun SearchScreen(
                     verticalArrangement = Arrangement.spacedBy(Dimens.itemSpacing),
                 ) {
                     items(state.characters, key = { it.id }) { character ->
-                        CharacterListItem(character = character)
+                        CharacterListItem(
+                            character = character,
+                            onClick = { onCharacterClick(character.id) },
+                        )
                     }
                 }
             }
@@ -95,6 +99,7 @@ private fun SearchScreenWithResultsPreview() {
             ),
             onQueryChanged = {},
             onRetry = {},
+            onCharacterClick = {},
         )
     }
 }
@@ -107,6 +112,7 @@ private fun SearchScreenPreview() {
             state = SearchUiState(),
             onQueryChanged = {},
             onRetry = {},
+            onCharacterClick = {},
         )
     }
 }
