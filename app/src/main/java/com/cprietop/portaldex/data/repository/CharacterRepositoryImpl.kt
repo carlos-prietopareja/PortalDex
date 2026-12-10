@@ -24,7 +24,6 @@ class CharacterRepositoryImpl(
         val characters = try {
             api.searchCharactersByName(trimmedQuery).results.map { it.toDomain() }
         } catch (exception: HttpException) {
-            // This API uses 404 for searches with no matches.
             if (exception.code() == 404) emptyList() else throw exception
         }
         currentCoroutineContext().ensureActive()

@@ -82,6 +82,42 @@ class SearchViewModelTest {
     }
 
     @Test
+    fun `clearing search removes the query and results`() = runTest(dispatcher) {
+        coEvery { repository.searchCharactersByName("rick") } returns listOf(character())
+        viewModel.onQueryChanged("rick")
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.characters.isNotEmpty())
+
+        viewModel.onQueryChanged("")
+        advanceUntilIdle()
+
+        assertEquals(SearchUiState(), viewModel.uiState.value)
+        coVerify(exactly = 1) { repository.searchCharactersByName(any()) }
+    }
+
+    @Test
+    fun `clearing search cancels the active request`() = runTest(dispatcher) {
+        var cancelled = false
+        coEvery { repository.searchCharactersByName("rick") } coAnswers {
+            try {
+                awaitCancellation()
+            } finally {
+                cancelled = true
+            }
+        }
+        viewModel.onQueryChanged("rick")
+        advanceTimeBy(300)
+        runCurrent()
+
+        viewModel.onQueryChanged("")
+        advanceUntilIdle()
+
+        assertTrue(cancelled)
+        assertEquals(SearchUiState(), viewModel.uiState.value)
+        coVerify(exactly = 1) { repository.searchCharactersByName(any()) }
+    }
+
+    @Test
     fun `new search cancels the previous request and shows only new results`() = runTest(dispatcher) {
         var firstSearchCancelled = false
         coEvery { repository.searchCharactersByName("rick") } coAnswers {
