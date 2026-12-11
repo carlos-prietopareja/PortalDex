@@ -17,8 +17,6 @@ La app necesita Internet para consultar la API y cargar las fotos.
 
 Escribe un nombre para buscar personajes. El listado muestra su foto, nombre y especie; al pulsar uno se abre el detalle con su nombre, especie y estado. También puedes borrar la búsqueda o reintentar si falla una consulta.
 
-La interfaz está en español y usa un tema claro. Por sencillez, se muestra la primera página de resultados, sin paginación.
-
 ## Cómo está organizada
 
 El proyecto tiene un módulo `app`, dividido en tres capas: **Domain** define los modelos y casos de uso, **Data** se encarga de la API y la caché, y **Presentation** contiene las pantallas Compose y los ViewModels. Las dependencias se pasan por constructor.
