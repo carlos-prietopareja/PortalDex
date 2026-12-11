@@ -7,11 +7,11 @@ import java.util.Locale
 
 class CharacterSearchCache(
     private val clock: MonotonicClock,
-    private val ttlMillis: Long = 3 * 60 * 1_000L,
+    private val cacheDurationMillis: Long = 3 * 60 * 1_000L,
     private val maxEntries: Int = 50,
 ) {
     init {
-        require(ttlMillis > 0) { "TTL must be positive" }
+        require(cacheDurationMillis > 0) { "Cache duration must be positive" }
         require(maxEntries > 0) { "Cache capacity must be positive" }
     }
 
@@ -23,7 +23,7 @@ class CharacterSearchCache(
     suspend fun get(query: String): List<Character>? = mutex.withLock {
         val key = query.cacheKey()
         val entry = entries[key] ?: return@withLock null
-        if (clock.nowMillis() - entry.storedAt >= ttlMillis) {
+        if (clock.nowMillis() - entry.storedAt >= cacheDurationMillis) {
             entries.remove(key)
             null
         } else {
@@ -36,7 +36,7 @@ class CharacterSearchCache(
         val key = query.cacheKey()
         if (key.isEmpty()) return@withLock
         val now = clock.nowMillis()
-        entries.entries.removeAll { now - it.value.storedAt >= ttlMillis }
+        entries.entries.removeAll { now - it.value.storedAt >= cacheDurationMillis }
         entries.remove(key)
         entries[key] = Entry(characters.toList(), now)
         while (entries.size > maxEntries) {
