@@ -12,7 +12,7 @@ fun character(id: Int = 1, name: String = "Rick Sanchez") = Character(
     gender = "Male",
     origin = "Earth",
     location = "Citadel of Ricks",
-    imageUrl = "https://example.test/character/$id.jpeg",
+    imageUrl = "https://rickandmortyapi.com/api/character/avatar/id.jpeg",
 )
 
 fun characterDto(id: Int = 1, name: String = "Rick Sanchez") = CharacterDto(
@@ -23,5 +23,5 @@ fun characterDto(id: Int = 1, name: String = "Rick Sanchez") = CharacterDto(
     gender = "Male",
     origin = CharacterLocationDto("Earth"),
     location = CharacterLocationDto("Citadel of Ricks"),
-    image = "https://example.test/character/$id.jpeg",
+    image = "https://rickandmortyapi.com/api/character/avatar/id.jpeg",
 )
