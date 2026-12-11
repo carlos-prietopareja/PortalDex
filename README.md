@@ -28,13 +28,3 @@ Los resultados se guardan en memoria durante **tres minutos**, por nombre buscad
 ## Pruebas
 
 Hay 15 tests unitarios: 3 de Domain con repositorio simulado, 3 de caché en Data y 9 de ViewModels. Usan JUnit, MockK y tiempo controlado, sin conexión a Internet ni esperas reales.
-
-Para compilar, ejecutar los tests y revisar Lint desde PowerShell:
-
-```powershell
-.\gradlew.bat :app:assembleDebug
-.\gradlew.bat :app:testDebugUnitTest
-.\gradlew.bat :app:lintDebug
-```
-
-En macOS/Linux, usa `./gradlew`.
