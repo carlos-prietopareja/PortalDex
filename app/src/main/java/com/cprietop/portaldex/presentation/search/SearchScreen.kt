@@ -18,11 +18,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.tooling.preview.Preview
 import com.cprietop.portaldex.R
 import com.cprietop.portaldex.domain.model.Character
 import com.cprietop.portaldex.presentation.theme.Dimens
 import com.cprietop.portaldex.presentation.theme.PortalDexTheme
+import com.cprietop.portaldex.presentation.theme.Green
 
 @Composable
 fun SearchScreen(
@@ -37,8 +41,17 @@ fun SearchScreen(
         verticalArrangement = Arrangement.spacedBy(Dimens.screenPadding),
     ) {
         Text(
-            text = stringResource(R.string.search_characters_title),
+            text = stringResource(R.string.app_name),
             style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+            color = Green,
+        )
+
+        Text(
+            text = stringResource(R.string.search_characters_title),
+            style = MaterialTheme.typography.headlineMedium,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(top = Dimens.itemSpacing).semantics { heading() },
         )
 
         OutlinedTextField(
